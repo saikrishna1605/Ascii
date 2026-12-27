@@ -1,126 +1,64 @@
+# Living ASCII Portrait
 
-# ✨ Living ASCII Portrait
+Upload a photo and turn it into a living ASCII portrait — entirely in the browser. Neon 3D particles, mono or full-color ASCII, and cute framed PNG/JPG downloads. Includes a product landing page plus privacy, terms, SEO, cookies, and 404.
 
-An interactive, animated ASCII portrait built using HTML, CSS, and JavaScript. It transforms a portrait into a living digital artwork using ASCII characters, cinematic animations, and interactive visual effects.
+## Pages
 
-This project brings a static portrait to life with flowing hair, animated eyes, cursor interactions, and a cinematic zoom effect.
-
-## 🌌 Features
-
-- **ASCII Portrait Rendering** – Converts a portrait into an interactive ASCII character composition.
-- **Cinematic Reveal** – Characters gradually appear to reveal the complete portrait.
-- **Smooth Face Zoom** – A cinematic camera movement brings the face into focus.
-- **Animated Hair** – Flowing hair strands create a subtle sense of movement.
-- **Eye Animation** – Animated eyes with blinking and cursor-based gaze interactions.
-- **Mouse Interaction** – Cursor movement influences the portrait with displacement and ripple effects.
-- **Breathing Effect** – Subtle motion gives the portrait a living appearance.
-- **Glow and Shimmer** – Delicate visual effects add depth to the ASCII artwork.
-- **Responsive Design** – Canvas adjusts to different screen sizes.
-
-## 🛠️ Tech Stack
-
-- HTML5
-- CSS3
-- JavaScript
-- HTML Canvas API
-- Python (optional, for generating ASCII portrait data)
-- Pillow and NumPy (Python dependencies for portrait generation)
-
-## 📁 Project Structure
-
-```text
-Living-ASCII-Portrait/
-│
-├── index.html
-├── styles.css
-├── portrait-data.js
-├── wallpaper.js
-├── build_portrait_data.py
-└── README.md
-```
-
-### File Description
-
-| File | Description |
+| Route | Purpose |
 |---|---|
-| `index.html` | Main HTML structure and canvas element |
-| `styles.css` | Full-screen layout and styling |
-| `portrait-data.js` | Generated ASCII portrait data |
-| `wallpaper.js` | Animation engine, rendering, and interactions |
-| `build_portrait_data.py` | Python script for generating portrait data |
+| `/` | Landing page + contact form |
+| `/app` | ASCII converter |
+| `/privacy` | Privacy policy |
+| `/terms` | Terms & conditions |
+| `/404` | Custom not-found page |
 
-## 🚀 Getting Started
-
-Follow these steps to run the project locally.
-
-### 1. Clone the Repository
+## Local
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+npm run dev
 ```
 
-### 2. Open the Project
+Open http://localhost:3000
 
-- Open Visual Studio Code.
-- Select **File → Open Folder**.
-- Choose the downloaded project folder.
-
-### 3. Install Live Server
-
-If you haven't already:
-
-- Open the Extensions section in VS Code.
-- Search for **Live Server**.
-- Install the extension.
-
-### 4. Run the Project
-
-- Open `index.html`.
-- Right-click inside the editor.
-- Select **Open with Live Server**.
-
-Your project will automatically open in your default browser.
-
-That's it! Your Living ASCII Portrait is ready to run. ✨
-
-## ⚙️ Regenerating the ASCII Portrait (Optional)
-
-The project includes a Python script that generates the portrait data used by the JavaScript animation.
-
-If you want to generate new portrait data, install the required dependencies:
+## Deploy (Vercel)
 
 ```bash
-python3 -m pip install Pillow numpy
+npx vercel login
+npx vercel --prod
 ```
 
-Before running the script, update the image and output paths inside `build_portrait_data.py` to match your system.
+Vercel forces HTTPS. After you get a production URL, update absolute links in `sitemap.xml` and `robots.txt`.
 
-Then run:
+### Optional config (no secrets in frontend)
 
-```bash
-python3 build_portrait_data.py
+In a small inline script before `site.js`, or in the browser console for testing:
+
+```js
+window.LAP_PLAUSIBLE_DOMAIN = 'your-domain.com'
+window.LAP_FORM_ENDPOINT = 'https://formspree.io/f/your-id'
 ```
 
-This generates the updated `portrait-data.js` file.
+Analytics only load after cookie consent. Contact form validates + honeypot-protects even without an endpoint.
 
-**Note:** Python is only required for regenerating portrait data. You don't need it to run the existing project through Live Server.
+## Perfect-project checklist
 
-## 🎨 How It Works
-
-1. A portrait is processed into a grid of ASCII characters.
-2. The generated data stores character positions, brightness, and portrait-region information.
-3. JavaScript renders the characters on an HTML Canvas.
-4. Animation effects control the portrait reveal, camera movement, hair motion, and eye interactions.
-5. Mouse movement adds another layer of interactivity.
-
-## 💡 Highlights
-
-This project explores how code can transform a static image into an interactive digital experience.
-
-Instead of simply displaying an image, it uses ASCII characters, animation, and real-time interactions to create something that feels alive.
-
-**Built with code, creativity, and a little bit of imagination.**
-
-## 📜 License
-
-No license has been specified for this project yet.
+1. Privacy policy — `/privacy`
+2. Terms — `/terms`
+3. Secrets off frontend — client-side converter; optional form endpoint only
+4. Force HTTPS — Vercel + HSTS header
+5. Cookie consent — banner in `js/site.js`
+6. Meta titles + descriptions — all HTML pages
+7. Social preview — `/assets/og-image.jpg` + Open Graph / Twitter tags
+8. Favicon — `/favicon.svg`
+9. Sitemap + robots — `/sitemap.xml`, `/robots.txt`
+10. Alt text — hero / OG image
+11. Compressed images — OG asset ~100KB
+12. Page load — static HTML/CSS/JS, deferred scripts
+13. Color contrast — light text on black (`#f5f5f5` / `#a3a3a3`)
+14. Mobile friendly — responsive layout
+15. Custom 404 — `404.html`
+16. Broken links — internal nav audited to real routes
+17. Form validation — contact form required fields + email check
+18. Spam protection — honeypot field `company`
+19. Analytics — Plausible hook after consent
+20. One clear CTA — **Try it free** → `/app`

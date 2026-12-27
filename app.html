@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Try it · Living ASCII Portrait</title>
+  <meta name="description" content="Upload a photo and generate a living ASCII portrait in mono or color." />
+  <meta name="theme-color" content="#070712" />
+  <link rel="canonical" href="/app" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Try it · Living ASCII Portrait" />
+  <meta property="og:description" content="Upload a photo and generate a living ASCII portrait in mono or color." />
+  <meta property="og:image" content="/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/site.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="app-page">
+  <a class="skip-link" href="#stage">Skip to converter</a>
+  <canvas id="bg3d" class="app-bg3d" aria-hidden="true"></canvas>
+
+  <header class="app-top">
+    <a class="quiet" href="/">← Home</a>
+  </header>
+
+  <div id="stage">
+    <canvas id="wallpaper" aria-label="Animated ASCII portrait rendered from your uploaded image"></canvas>
+
+    <main id="landing" class="landing">
+      <p class="brand">Living ASCII Portrait</p>
+      <p class="tagline">Pick a mode, then drop your photo into the neon field.</p>
+
+      <div class="mode-switch" role="radiogroup" aria-label="ASCII portrait mode">
+        <label class="mode-option">
+          <input type="radio" name="color-mode" value="mono" checked />
+          <span>Mono <em>default</em></span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="color-mode" value="color" />
+          <span>Color <em>from photo</em></span>
+        </label>
+      </div>
+
+      <button type="button" id="browse-btn" class="upload">
+        Drop image or click<span class="cursor" aria-hidden="true">_</span>
+      </button>
+      <button type="button" id="demo-btn" class="quiet">Demo</button>
+      <input id="file-input" type="file" accept="image/*" hidden />
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <aside id="toolbar" class="toolbar" hidden>
+      <div class="toolbar-row">
+        <label class="meta" for="density">
+          <span class="meta-label">Density</span>
+          <input id="density" type="range" min="80" max="200" step="10" value="140" />
+          <em id="density-value">140</em>
+        </label>
+
+        <label class="meta check" for="invert">
+          <input id="invert" type="checkbox" />
+          <span class="meta-label">Invert</span>
+        </label>
+
+        <div class="mode-switch compact" role="radiogroup" aria-label="Live color mode">
+          <label class="mode-option">
+            <input type="radio" name="live-color-mode" value="mono" checked />
+            <span>Mono</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="live-color-mode" value="color" />
+            <span>Color</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="toolbar-row actions">
+        <button type="button" id="download-png" class="btn-tool primary">Download PNG</button>
+        <button type="button" id="download-jpg" class="btn-tool">Download JPG</button>
+        <button type="button" id="download-txt" class="btn-tool ghost">TXT</button>
+        <button type="button" id="new-btn" class="btn-tool ghost">New</button>
+      </div>
+
+      <p id="toolbar-status" class="toolbar-status" role="status" aria-live="polite" hidden></p>
+    </aside>
+  </div>
+
+  <div id="drop-layer" class="drop-layer" aria-hidden="true"></div>
+  <div id="cookie-banner" class="cookie-banner" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@12.23.24/dist/motion.js" defer></script>
+  <script src="/js/scene3d.js" defer></script>
+  <script src="/js/converter.js" defer></script>
+  <script src="/js/renderer.js" defer></script>
+  <script src="/js/export-frame.js" defer></script>
+  <script src="/js/app.js" defer></script>
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

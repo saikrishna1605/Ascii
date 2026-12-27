@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://living-ascii-portrait.vercel.app/sitemap.xml

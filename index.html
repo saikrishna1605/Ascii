@@ -2,13 +2,160 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Living ASCII Portrait</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Living ASCII Portrait — Turn photos into living ASCII art</title>
+  <meta name="description" content="Living ASCII Portrait converts your photos into animated ASCII art entirely in the browser. Mono or full-color. Private, fast, and free to try." />
+  <meta name="theme-color" content="#070712" />
+  <link rel="canonical" href="/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Living ASCII Portrait" />
+  <meta property="og:title" content="Living ASCII Portrait — Turn photos into living ASCII art" />
+  <meta property="og:description" content="Upload a photo. Watch it become a living field of characters — mono or color, private, in-browser." />
+  <meta property="og:image" content="/assets/og-image.jpg" />
+  <meta property="og:image:alt" content="Living ASCII Portrait colorful preview" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Living ASCII Portrait" />
+  <meta name="twitter:description" content="Turn any photo into a living ASCII portrait in your browser." />
+  <meta name="twitter:image" content="/assets/og-image.jpg" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/site.css" />
 </head>
-<body>
-  <canvas id="wallpaper" aria-label="Living ASCII Portrait Wallpaper"></canvas>
-  <script src="portrait-data.js"></script>
-  <script src="wallpaper.js"></script>
+<body class="site">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+  <div class="site-glow" aria-hidden="true"></div>
+
+  <div class="site-content">
+    <header class="site-header">
+      <a class="logo" href="/">Living ASCII Portrait</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#how">How</a>
+        <a href="#modes">Modes</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="/app">Try it</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <p class="eyebrow">3D playground · in-browser magic</p>
+        <h1>Turn any photo into a living ASCII portrait.</h1>
+        <p class="lede">
+          Neon particles. Floating geometry. Your face rebuilt as characters —
+          in classic mono or true photo color. Processed on your device, never uploaded.
+        </p>
+        <p class="cta-row">
+          <a class="btn-primary" href="/app">Try it free</a>
+          <a class="btn-ghost" href="/app#demo">Play demo</a>
+        </p>
+        <figure class="hero-visual">
+          <img
+            src="/assets/og-image.jpg"
+            width="1200"
+            height="630"
+            alt="Preview of Living ASCII Portrait with colorful neon atmosphere"
+            loading="eager"
+            decoding="async"
+          />
+        </figure>
+      </section>
+
+      <section id="how" class="section">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>
+            <strong>Pick a mode</strong>
+            <span>System default mono silver, or Color to paint characters with your photo’s hues.</span>
+          </li>
+          <li>
+            <strong>Upload</strong>
+            <span>JPG, PNG, or WEBP stays in your browser tab — no server round-trip.</span>
+          </li>
+          <li>
+            <strong>Live &amp; download</strong>
+            <span>Watch it animate, then save a cute framed PNG or JPG keepsake.</span>
+          </li>
+        </ol>
+      </section>
+
+      <section id="modes" class="section">
+        <h2>Portrait modes</h2>
+        <div class="modes">
+          <article class="mode-card mono">
+            <h3>Mono (default)</h3>
+            <p>System default cool silver ASCII — cinematic, crisp, classic living portrait.</p>
+          </article>
+          <article class="mode-card color">
+            <h3>Color</h3>
+            <p>Each character inherits color from your image so the portrait blooms in full hue.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="privacy-note" class="section">
+        <h2>Private by design</h2>
+        <p class="section-copy">
+          Conversion is client-side. No API keys on the frontend. See the
+          <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.
+        </p>
+      </section>
+
+      <section id="contact" class="section">
+        <h2>Contact</h2>
+        <p class="section-copy">Questions or feedback? Send a note.</p>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="hp" aria-hidden="true">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <label>
+            Name
+            <input id="name" name="name" type="text" required maxlength="80" autocomplete="name" />
+          </label>
+          <label>
+            Email
+            <input id="email" name="email" type="email" required maxlength="120" autocomplete="email" />
+          </label>
+          <label>
+            Message
+            <textarea id="message" name="message" required maxlength="2000" rows="5"></textarea>
+          </label>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <p id="form-success" class="form-success" role="status" hidden>Thanks — message ready. We’ll be in touch.</p>
+          <button type="submit" class="btn-primary">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span id="year"></span> Living ASCII Portrait</p>
+      <nav aria-label="Legal">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </footer>
+  </div>
+
+  <div id="cookie-banner" class="cookie-banner" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+  <script src="/js/scene3d.js" defer></script>
+  <script src="/js/site.js" defer></script>
+  <script defer>
+    window.addEventListener('load', () => {
+      const canvas = document.getElementById('bg3d');
+      if (window.THREE && window.createScene3D && canvas) {
+        window.__lapScene = window.createScene3D(canvas);
+      }
+    });
+  </script>
 </body>
 </html>
