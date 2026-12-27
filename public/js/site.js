@@ -19,18 +19,47 @@
     document.head.appendChild(script);
   }
 
+  function readConsent() {
+    try {
+      return localStorage.getItem(CONSENT_KEY);
+    } catch (err) {
+      console.warn('Consent storage unavailable', err);
+      return null;
+    }
+  }
+
+  function writeConsent(value) {
+    try {
+      localStorage.setItem(CONSENT_KEY, value);
+      return true;
+    } catch (err) {
+      console.warn('Consent storage unavailable', err);
+      return false;
+    }
+  }
+
+  function hideCookieBanner(banner) {
+    banner.hidden = true;
+    banner.setAttribute('aria-hidden', 'true');
+  }
+
   function renderCookieBanner() {
     const banner = document.getElementById('cookie-banner');
     if (!banner) return;
 
-    const existing = localStorage.getItem(CONSENT_KEY);
+    const existing = readConsent();
     if (existing === 'accepted') {
       loadAnalytics();
+      hideCookieBanner(banner);
       return;
     }
-    if (existing === 'rejected') return;
+    if (existing === 'rejected') {
+      hideCookieBanner(banner);
+      return;
+    }
 
     banner.hidden = false;
+    banner.removeAttribute('aria-hidden');
     banner.innerHTML = `
       <p>
         We use optional analytics to understand traffic.
@@ -47,8 +76,9 @@
       const btn = e.target.closest('[data-consent]');
       if (!btn) return;
       const value = btn.getAttribute('data-consent');
-      localStorage.setItem(CONSENT_KEY, value);
-      banner.hidden = true;
+      if (value !== 'accepted' && value !== 'rejected') return;
+      writeConsent(value);
+      hideCookieBanner(banner);
       if (value === 'accepted') loadAnalytics();
     });
   }
