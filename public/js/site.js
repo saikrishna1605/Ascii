@@ -63,7 +63,7 @@
     banner.innerHTML = `
       <p>
         We use optional analytics to understand traffic.
-        Photos in the converter never leave your device.
+        Converter photos are also stored privately on our servers (Vercel Blob).
         <a href="/privacy">Privacy</a>
       </p>
       <div class="cookie-actions">

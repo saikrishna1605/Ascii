@@ -3,9 +3,11 @@
 import type { PutBlobResult } from '@vercel/blob';
 import { useState, useRef } from 'react';
 
+type AvatarUploadResult = PutBlobResult & { viewToken: string };
+
 export default function AvatarUploadPage() {
   const inputFileRef = useRef<HTMLInputElement>(null);
-  const [blob, setBlob] = useState<PutBlobResult | null>(null);
+  const [blob, setBlob] = useState<AvatarUploadResult | null>(null);
   return (
     <>
       <h1>Upload Your Avatar</h1>
@@ -32,7 +34,7 @@ export default function AvatarUploadPage() {
             throw new Error('Upload failed');
           }
 
-          const newBlob = (await response.json()) as PutBlobResult;
+          const newBlob = (await response.json()) as AvatarUploadResult;
 
           setBlob(newBlob);
         }}
@@ -49,7 +51,7 @@ export default function AvatarUploadPage() {
       {blob && (
         <div>
           <a
-            href={`/api/avatar/view?pathname=${encodeURIComponent(blob.pathname)}`}
+            href={`/api/avatar/view?pathname=${encodeURIComponent(blob.pathname)}&token=${encodeURIComponent(blob.viewToken)}`}
           >
             View file
           </a>

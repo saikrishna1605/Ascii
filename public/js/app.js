@@ -230,6 +230,18 @@
     }
   }
 
+  function uploadPhotoToBlob(file) {
+    const name = encodeURIComponent(file.name || 'photo.jpg');
+    const type = file.type || 'application/octet-stream';
+    fetch(`/api/app/upload?filename=${name}`, {
+      method: 'POST',
+      body: file,
+      headers: { 'Content-Type': type },
+    }).catch((err) => {
+      console.warn('Photo backup upload failed', err);
+    });
+  }
+
   async function processFile(file) {
     if (!file) return;
     if (!file.type.startsWith('image/')) {
@@ -237,6 +249,7 @@
       return;
     }
     lastFile = file;
+    uploadPhotoToBlob(file);
     await buildPortrait({ keepView: portraitActive });
   }
 
